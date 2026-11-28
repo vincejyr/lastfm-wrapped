@@ -19,7 +19,7 @@ One static `index.html` with no build step and no backend. It runs entirely in t
 | Genres | `artist.getTopTags` for the top 10 artists, weighted by plays |
 | New discoveries | `user.getTopArtists` (all time): an artist is new if almost all of their all-time plays happened this year |
 
-A wrap of 13,000 scrobbles takes about 70 requests and around 15 seconds. Results are cached in localStorage for 6 hours. Times use the viewer's time zone. Last.fm no longer serves artist photos, so an artist is shown with their most-played cover. When there is no cover, a generated tile is shown instead.
+A wrap of 13,000 scrobbles takes about 70 requests (at most 4 at a time) and around 20 seconds. Results are cached in localStorage for 6 hours. Times use the viewer's time zone.
 
 URL params: `?u=<username>` starts a wrap automatically, `?y=2025` picks another year, `?debug` exposes `window.__lw`.
 
@@ -40,7 +40,17 @@ Fork, add your key as above, and host `dist/index.html` anywhere static (GitHub 
 ```
 `deploy.sh` is specific to my setup. It copies the page into my site repo, and then I commit and push **only** `lastfm-wrapped/` in the Vcent repo.
 
-Not affiliated with Last.fm.
+## Last.fm API terms
+This app follows the [Last.fm API Terms of Service](https://www.last.fm/api/tos):
+- **Non-commercial** (3.1): free, with no ads and no payments.
+- **No Last.fm images or artwork** (5.1.8): album covers and avatars are not loaded. Every cover is a tile generated in the browser from the name.
+- **Credit and links** (2.7, 4.2): "Powered by AudioScrobbler" and a link to the terms appear on the page and on the share card. Users link to their Last.fm profile, and artists, albums and tracks link to their Last.fm catalogue pages.
+- **Rate limits and caching** (4.3, 4.4): at most 4 requests at a time, backoff on rate-limit errors, and results cached for 6 hours. Nothing is stored on a server.
+- **Privacy** (2.8, 5.1.6): only public data is read, and usernames are never sent to analytics.
+
+The MIT license covers this code only. The data stays under Last.fm's terms. If you host a copy, the terms apply to you with your own API key, including clause 2.7's requirement that Last.fm approve public pages.
+
+Not affiliated with or endorsed by Last.fm.
 
 ## License
 MIT
