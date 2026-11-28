@@ -1,0 +1,46 @@
+# Last.fm Wrapped 2026
+
+**Live: https://www.vcent.in/lastfm-wrapped/** · try it with `?u=<username>`
+
+A Spotify-Wrapped-style recap of anyone's year on Last.fm. Type a username and you get:
+
+1. **A story**: about 12 full-screen cards that auto-advance (tap left or right, hold to pause, or use the arrow keys). It covers scrobbles, streak, top artist, artists, albums, the track on repeat, genres, artist of the month, discoveries and a listening personality.
+2. **A shareable card**: a 9:16 PNG with your personality, top album covers, the year as a calendar and six stats. Phones open the share sheet.
+
+Sister project of [GitHub Wrapped](https://github.com/vincejyr/github-wrapped).
+
+## How it works
+One static `index.html` with no build step and no backend. It runs entirely in the browser.
+
+| Data | Source |
+|---|---|
+| Profile | `user.getInfo` |
+| Every scrobble of the year (calendar, streak, hour of day, top artists/albums/tracks, artist of the month, album runs) | `user.getRecentTracks`, 200 a page, 6 pages at a time (up to 50,000 scrobbles) |
+| Genres | `artist.getTopTags` for the top 10 artists, weighted by plays |
+| New discoveries | `user.getTopArtists` (all time): an artist is new if almost all of their all-time plays happened this year |
+
+A wrap of 13,000 scrobbles takes about 70 requests and around 15 seconds. Results are cached in localStorage for 6 hours. Times use the viewer's time zone. Last.fm no longer serves artist photos, so an artist is shown with their most-played cover. When there is no cover, a generated tile is shown instead.
+
+URL params: `?u=<username>` starts a wrap automatically, `?y=2025` picks another year, `?debug` exposes `window.__lw`.
+
+## API key
+Last.fm refuses any request without an API key. The key identifies the app, not the visitor, and only reads public data. The key is not in this repo: `index.html` has a `__LASTFM_API_KEY__` placeholder.
+
+1. Get a free key at https://www.last.fm/api/account/create
+2. Save it in `.lastfm_api_key` (gitignored), or set `LASTFM_API_KEY` in your environment
+3. Run `./build.sh`. It writes `dist/index.html` with the key filled in.
+
+## Fork it
+Fork, add your key as above, and host `dist/index.html` anywhere static (GitHub Pages, Netlify and so on). The share card footer picks up your URL automatically.
+
+## Develop / deploy (vcent.in)
+```
+./build.sh && python3 -m http.server 8766 -d dist   # open http://localhost:8766/?u=<username>
+./deploy.sh                                         # copies into ../Vcent/lastfm-wrapped/index.html with Jekyll front matter + analytics
+```
+`deploy.sh` is specific to my setup. It copies the page into my site repo, and then I commit and push **only** `lastfm-wrapped/` in the Vcent repo.
+
+Not affiliated with Last.fm.
+
+## License
+MIT
