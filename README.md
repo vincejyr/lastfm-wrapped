@@ -17,6 +17,7 @@ One static `index.html` with no build step and no backend. It runs entirely in t
 | Profile | `user.getInfo` |
 | Every scrobble of the year (calendar, streak, hour of day, top artists/albums/tracks, artist of the month, album runs) | `user.getRecentTracks`, 200 a page, 4 pages at a time (up to 50,000 scrobbles) |
 | Genres | `artist.getTopTags` for the top 10 artists, weighted by plays |
+| Album covers | Cover Art Archive `release/<mbid>/front-250` (or `-500`), by the MusicBrainz release ID from each scrobble |
 | New discoveries | `user.getTopArtists` (all time): an artist is new if almost all of their all-time plays happened this year |
 
 A wrap of 13,000 scrobbles takes about 70 requests (at most 4 at a time) and around 20 seconds. Results are cached in localStorage for 6 hours. Times use the viewer's time zone.
@@ -43,7 +44,7 @@ Fork, add your key as above, and host `dist/index.html` anywhere static (GitHub 
 ## Last.fm API terms
 This app follows the [Last.fm API Terms of Service](https://www.last.fm/api/tos):
 - **Non-commercial** (3.1): free, with no ads and no payments.
-- **No Last.fm images or artwork** (5.1.8): album covers and avatars are not loaded. Every cover is a tile generated in the browser from the name.
+- **No Last.fm images or artwork** (5.1.8): no image is loaded from Last.fm, so avatars are generated tiles. Album covers come from the [Cover Art Archive](https://coverartarchive.org/) (MusicBrainz), looked up by the release ID that Last.fm includes with each scrobble. Albums with no ID or no cover there get a tile generated from the name.
 - **Credit and links** (2.7, 4.2): "Powered by AudioScrobbler" and a link to the terms appear on the page and on the share card. Users link to their Last.fm profile, and artists, albums and tracks link to their Last.fm catalogue pages.
 - **Rate limits and caching** (4.3, 4.4): at most 4 requests at a time, backoff on rate-limit errors, and results cached for 6 hours. Nothing is stored on a server.
 - **Privacy** (2.8, 5.1.6): only public data is read, and usernames are never sent to analytics.
