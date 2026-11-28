@@ -15,7 +15,7 @@ One static `index.html` with no build step and no backend. It runs entirely in t
 | Data | Source |
 |---|---|
 | Profile | `user.getInfo` |
-| Every scrobble of the year (calendar, streak, hour of day, top artists/albums/tracks, artist of the month, album runs) | `user.getRecentTracks`, 200 a page, 6 pages at a time (up to 50,000 scrobbles) |
+| Every scrobble of the year (calendar, streak, hour of day, top artists/albums/tracks, artist of the month, album runs) | `user.getRecentTracks`, 200 a page, 4 pages at a time (up to 50,000 scrobbles) |
 | Genres | `artist.getTopTags` for the top 10 artists, weighted by plays |
 | New discoveries | `user.getTopArtists` (all time): an artist is new if almost all of their all-time plays happened this year |
 
