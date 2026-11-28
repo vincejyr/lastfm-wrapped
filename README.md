@@ -16,7 +16,7 @@ One static `index.html` with no build step and no backend. It runs entirely in t
 |---|---|
 | Profile | `user.getInfo` |
 | Every scrobble of the year (calendar, streak, hour of day, top artists/albums/tracks, artist of the month, album runs) | `user.getRecentTracks`, 1,000 a page, oldest first, 5 pages at a time (up to 50,000 scrobbles) |
-| Genres | `artist.getTopTags` for the top 10 artists, weighted by plays |
+| Genres | `artist.getTopTags`, weighted by plays. The top 10 artists give the first version. Once the story opens, the top 100 artists' tags load in the background (about 4s) and the "Your sound" card becomes a 25-genre word cloud, with the share of plays it covers. |
 | Album covers | Cover Art Archive `release/<mbid>/front-250` (or `-500`), by the MusicBrainz release ID from each scrobble. If that release has no art, MusicBrainz gives the album's release group and its cover is used instead (one lookup per second, only for misses). When a scrobble carries no release ID, the album is looked up by artist and title (edition suffixes like "(Deluxe)" are stripped) and must match exactly. A track never borrows another album's cover. |
 | New discoveries | `user.getTopArtists` (all time): an artist is new if almost all of their all-time plays happened this year |
 
